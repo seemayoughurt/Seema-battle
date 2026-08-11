@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>SEEMA BATTLE</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  user-select:none;
+  -webkit-user-select:none;
+}
+
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#101810;
+  font-family:Arial,sans-serif;
+  touch-action:none;
+}
+
+canvas{
+  display:block;
+  width:100%;
+  height:100%;
+}
+
+#top{
+  position:fixed;
+  top:10px;
+  left:10px;
+  right:10px;
+  display:flex;
+  justify-content:space-between;
+  pointer-events:none;
+  color:white;
+  font-weight:bold;
+}
+
+.box{
+  background:rgba(0,0,0,.55);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:12px;
+  padding:8px 12px;
+  margin:3px;
+}
+
+#title{
+  position:fixed;
+  top:12px;
+  left:50%;
+  transform:translateX(-50%);
+  color:white;
+  font-weight:900;
+  letter-spacing:3px;
+  text-shadow:0 3px 10px #000;
+}
+
+#message{
+  position:fixed;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  color:white;
+  text-align:center;
+  display:none;
+}
+
+#message h1{
+  font-size:45px;
+  margin:0 0 15px;
+}
+
+button{
+  border:0;
+  border-radius:12px;
+  padding:14px 25px;
+  font-weight:bold;
+  font-size:17px;
+}
+
+#mobile{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+
+.control{
+  position:absolute;
+  width:62px;
+  height:62px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.35);
+  font-size:25px;
+  pointer-events:auto;
+}
+
+#up{left:75px;bottom:140px}
+#down{left:75px;bottom:30px}
+#left{left:10px;bottom:85px}
+#right{left:140px;bottom:85px}
+
+#fire{
+  right:25px;
+  bottom:50px;
+  width:90px;
+  height:90px;
+  background:rgba(255,70,60,.5);
+}
+
+#reload{
+  right:125px;
+  bottom:65px;
+}
+
+#heal{
+  right:125px;
+  bottom:135px;
+}
+
+@media(min-width:800px){
+  #mobile{display:none}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="game"></canvas>
+
+<div id="title">SEEMA BATTLE</div>
+
+<div id="top">
+  <div>
+    <div class="box">❤️ HP: <span id="hp">100</span></div>
+    <div class="box">🛡️ Armor: <span id="armor">50</span></div>
+  </div>
+
+  <div>
+    <div class="box">🎯 Kills: <span id="kills">0</span></div>
+    <div class="box">👥 Alive: <span id="alive">16</span></div>
+  </div>
+
+  <div>
+    <div class="box">🔫 Ammo: <span id="ammo">30</span></div>
+    <div class="box">🟢 Zone: <span id="zone">100%</span></div>
+  </div>
+</div>
+
+<div id="message">
+  <h1 id="result"></h1>
+  <button onclick="location.reload()">PLAY AGAIN</button>
+</div>
+
+<div id="mobile">
+
+  <div id="up" class="control">▲</div>
+  <div id="down" class="control">▼</div>
+  <div id="left" class="control">◀</div>
+  <div id="right" class="control">▶</div>
+
+  <div id="heal" class="control">❤️</div>
+  <div id="reload" class="control">🔄</div>
+  <div id="fire" class="control">🔥</div>
+
+</div>
+
+<script>
+
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+
+let W=innerWidth;
+let H=innerHeight;
+
+function resize(){
+  W=innerWidth;
+  H=innerHeight;
+
+  canvas.width=W*devicePixelRatio;
+ 
